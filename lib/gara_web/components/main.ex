@@ -1,5 +1,5 @@
 defmodule GaraWeb.Main do
-  use Surface.Component
+  use GaraWeb, :live_component
 
   slot default, required: true
   prop messages, :map, default: %{}

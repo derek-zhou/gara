@@ -1,6 +1,5 @@
 defmodule GaraWeb.Chat do
-  use Surface.Component
-  import GaraWeb.Gettext
+  use GaraWeb, :live_component
 
   prop tz_offset, :integer, default: 0
   prop streams, :any, required: true

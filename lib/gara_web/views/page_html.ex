@@ -1,10 +1,10 @@
-defmodule GaraWeb.PageView do
-  use GaraWeb, :view
+defmodule GaraWeb.PageHTML do
+  use GaraWeb, :html
   import Surface
 
   alias GaraWeb.Welcome
 
-  def render("welcome.html", assigns) do
+  def welcome(assigns) do
     ~F'<Welcome rooms={@rooms} occupied={@occupied} />'
   end
 end

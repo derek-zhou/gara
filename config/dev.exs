@@ -9,7 +9,11 @@ import Config
 config :gara, GaraWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
-  http: [port: 4000],
+  url: [host: "mjw.3qin.us", scheme: "http", port: 4001],
+  http: [
+    ip: {0, 0, 0, 0},
+    port: 4001
+  ],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,

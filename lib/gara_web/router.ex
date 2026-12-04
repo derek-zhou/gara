@@ -1,10 +1,9 @@
 defmodule GaraWeb.Router do
   use GaraWeb, :router
-  import Phoenix.LiveDashboard.Router
 
   pipeline :browser do
     plug :accepts, ["html"]
-    plug :put_root_layout, {GaraWeb.LayoutView, :root}
+    plug :put_root_layout, {GaraWeb.Layouts, :root}
     plug :put_secure_browser_headers
   end
 
@@ -25,8 +24,6 @@ defmodule GaraWeb.Router do
     get "/", PageController, :index
     post "/create", PageController, :create
     live "/room/:name", RoomLive, :chat
-    live_dashboard "/dashboard", metrics: GaraWeb.Telemetry
-
     # the catch all route has to be the last
     get "/*path", PageController, :catch_all
   end

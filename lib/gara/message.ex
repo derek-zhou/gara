@@ -1,5 +1,5 @@
 defmodule Gara.Message do
-  import GaraWeb.Gettext
+  use Gettext, backend: GaraWeb.Gettext
 
   @moduledoc """
   message parsing and handling. A message is a string parsed into html string
@@ -93,8 +93,7 @@ defmodule Gara.Message do
 
   defp body_from_url(url, redirect_count) do
     # I have to disable ssl verification. otherwise a lot will be rejected
-    case CookieJar.HTTPoison.get(
-           Gara.CookieJar,
+    case HTTPoison.get(
            url,
            [
              {"Accept", "text/html, application/xhtml+xml"},

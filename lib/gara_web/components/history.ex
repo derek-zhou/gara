@@ -1,6 +1,5 @@
 defmodule GaraWeb.History do
-  use Surface.Component
-  import GaraWeb.Gettext
+  use GaraWeb, :live_component
 
   prop messages, :list, default: []
 

@@ -10,7 +10,8 @@ defmodule Gara.MixProject do
       compilers: Mix.compilers() ++ [:surface],
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
-      deps: deps()
+      deps: deps(),
+      listeners: [Phoenix.CodeReloader]
     ]
   end
 
@@ -33,22 +34,19 @@ defmodule Gara.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:bandit, "~> 1.0"},
-      {:surface, "~> 0.12.0"},
-      {:md, "~> 0.9.1"},
-      {:cookie_jar, "~> 1.1"},
-      {:httpoison, "~> 1.8"},
-      {:phoenix, "~> 1.7.2"},
-      {:phoenix_html, "~> 3.2"},
-      {:phoenix_live_reload, "~> 1.4.1", only: :dev},
-      {:telemetry_metrics, "~> 0.6"},
+      {:bandit, "~> 1.15"},
+      {:surface, "~> 0.12.3"},
+      {:md, "~> 0.13.1"},
+      {:hackney, path: "../hackney", override: true},
+      {:httpoison, "~> 3.0"},
+      {:phoenix, "~> 1.8.17"},
+      {:phoenix_live_reload, "~> 1.7", only: :dev},
+      {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
-      {:phoenix_live_view, "~> 0.20"},
+      {:phoenix_live_view, "~> 1.2"},
       {:phoenix_view, "~> 2.0"},
       {:floki, ">= 0.33.0"},
-      {:phoenix_live_dashboard, "~> 0.8.3"},
-      {:gettext, "~> 0.18"},
-      {:jason, "~> 1.2"}
+      {:gettext, "~> 1.0"}
     ]
   end
 

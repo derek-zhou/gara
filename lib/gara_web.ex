@@ -17,56 +17,13 @@ defmodule GaraWeb do
   and import those modules here.
   """
 
-  def controller do
-    quote do
-      use Phoenix.Controller, namespace: GaraWeb
-
-      use Phoenix.VerifiedRoutes,
-        router: GaraWeb.Router,
-        endpoint: GaraWeb.Endpoint,
-        statics: ~w(css images js)
-
-      import Plug.Conn
-      import GaraWeb.Gettext
-    end
-  end
-
-  def view do
-    quote do
-      use Phoenix.View,
-        root: "lib/gara_web/templates",
-        namespace: GaraWeb
-
-      # Import convenience functions from controllers
-      import Phoenix.Controller,
-        only: [get_flash: 1, get_flash: 2, view_module: 1, view_template: 1]
-
-      # Include shared imports and aliases for views
-      unquote(view_helpers())
-    end
-  end
-
-  def live_view do
-    quote do
-      use Phoenix.LiveView,
-        layout: {GaraWeb.LayoutView, "live.html"}
-
-      unquote(view_helpers())
-    end
-  end
-
-  def live_component do
-    quote do
-      use Phoenix.LiveComponent
-
-      unquote(view_helpers())
-    end
-  end
+  def static_paths, do: ~w(js css images favicon.ico robots.txt)
 
   def router do
     quote do
-      use Phoenix.Router
+      use Phoenix.Router, helpers: false
 
+      # Import common connection and controller functions to use in pipelines
       import Plug.Conn
       import Phoenix.Controller
       import Phoenix.LiveView.Router
@@ -76,28 +33,74 @@ defmodule GaraWeb do
   def channel do
     quote do
       use Phoenix.Channel
-      import GaraWeb.Gettext
     end
   end
 
-  defp view_helpers do
+  def controller do
     quote do
-      # Use all HTML functionality (forms, tags, etc)
-      use Phoenix.HTML
+      use Phoenix.Controller, formats: [:html, :json]
 
+      use Gettext, backend: GaraWeb.Gettext
+
+      import Plug.Conn
+
+      unquote(verified_routes())
+    end
+  end
+
+  def live_view do
+    quote do
+      use Surface.LiveView
+
+      unquote(html_helpers())
+    end
+  end
+
+  def live_component do
+    quote do
+      use Surface.Component
+
+      unquote(html_helpers())
+    end
+  end
+
+  def html do
+    quote do
+      use Phoenix.Component
+
+      # Import convenience functions from controllers
+      import Phoenix.Controller,
+        only: [get_csrf_token: 0, view_module: 1, view_template: 1]
+
+      # Include general helpers for rendering HTML
+      unquote(html_helpers())
+    end
+  end
+
+  defp html_helpers do
+    quote do
+      # Translation
+      use Gettext, backend: GaraWeb.Gettext
+
+      # HTML escaping functionality
+      import Phoenix.HTML
+      import Surface
+
+      # Common modules used in templates
+      alias Phoenix.LiveView.JS
+      alias GaraWeb.Layouts
+
+      # Routes generation with the ~p sigil
+      unquote(verified_routes())
+    end
+  end
+
+  def verified_routes do
+    quote do
       use Phoenix.VerifiedRoutes,
-        router: GaraWeb.Router,
         endpoint: GaraWeb.Endpoint,
-        statics: ~w(css images js)
-
-      # Import LiveView and .heex helpers (live_render, live_patch, <.form>, etc)
-      import Phoenix.LiveView.Helpers
-
-      # Import basic rendering functionality (render, render_layout, etc)
-      import Phoenix.View
-
-      import GaraWeb.ErrorHelpers
-      import GaraWeb.Gettext
+        router: GaraWeb.Router,
+        statics: GaraWeb.static_paths()
     end
   end
 

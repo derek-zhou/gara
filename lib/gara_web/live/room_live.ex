@@ -1,12 +1,6 @@
 defmodule GaraWeb.RoomLive do
-  use Surface.LiveView
-  import GaraWeb.Gettext
+  use GaraWeb, :live_view
   require Logger
-
-  use Phoenix.VerifiedRoutes,
-    router: GaraWeb.Router,
-    endpoint: GaraWeb.Endpoint,
-    statics: ~w(css images js)
 
   alias Gara.{Room, Rooms, WaitingRooms, RoomsByPublicTopic, Defaults}
   alias Phoenix.LiveView.Socket
